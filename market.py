@@ -7,7 +7,7 @@ def delta(s,k,t,iv,r=.04,q=0):
     if min(s,k,t,iv)<=0: return float('nan')
     return exp(-q*t)*(1+erf((log(s/k)+(r-q+iv*iv/2)*t)/(iv*sqrt(t)*sqrt(2))))/2
 
-def fetch(symbols, positions):
+def fetch(symbols, positions, min_dte=365, max_dte=730):
     import yfinance as yf
     rows=[]; errors=[]
     for symbol in sorted(set(symbols)|{p['symbol'] for p in positions}):
@@ -20,7 +20,7 @@ def fetch(symbols, positions):
             age=(today()-c.index[-1].date()).days
             q=max(0,float(h['Dividends'].tail(252).sum())/s)
             expiries=set(ticker.options)
-            wanted={e for e in expiries if 365<=(date.fromisoformat(e)-today()).days<=730 and symbol in symbols}
+            wanted={e for e in expiries if min_dte<=(date.fromisoformat(e)-today()).days<=max_dte and symbol in symbols}
             wanted|={p['expiry'] for p in positions if p['symbol']==symbol}
             if not wanted: errors.append(f'{symbol}: no eligible expirations')
             for e in sorted(wanted):

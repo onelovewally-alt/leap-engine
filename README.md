@@ -1,1 +1,3 @@
 LEAP Engine v0.2 — upload all five files to existing repository root. Streamlit entry app.py. Scan button retrieves Yahoo Finance snapshots; checkbox enables paper fills. No API key. Watchlist limited to 15 plus held symbols. Data may fail or be stale; no demo fallback. Session-only portfolio, no scheduled execution or expiry settlement. Delta estimated, not exchange supplied. Personal research only; check provider terms before public deployment or redistribution. 
+
+Version 0.3: adjustable strategy settings, scan-only default, explicit paper-order toggle. Settings and portfolio are session-based.
